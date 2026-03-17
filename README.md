@@ -8,3 +8,13 @@ This project implements a high-recall machine learning pipeline to detect fraudu
 * **Baseline Uplift:** Achieved an **AUPRC of 0.2941**, which is ~170x better than the random baseline (0.0017).
 * **Data Integrity:** Implemented **Git LFS** to manage large-scale datasets (284k+ rows) within version control.
 ---
+
+## Data Engineering & Preprocessing
+To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
+
+1.  **Cyclical Time Risk Analysis:** Raw timestamps were converted into a **"Time Risk"** feature. This binned transactions into High, Medium, and Low risk periods (e.g., 2 AM – 5 AM), providing a significant predictive signal for late-night fraud patterns.
+2.  **Verification "Ping" Detection:** Identified and flagged **$0.00 transactions**. Analysis revealed that over **5%** of total fraud cases involved these "account pings," which are now explicitly tracked as a binary feature (`Is_Zero_Amount`).
+3.  **Outlier-Resistant Scaling:** Used `RobustScaler` (Median/IQR) instead of StandardScaler to handle the extreme range in transaction amounts (Max: $25,691 vs. Median: $22) without squashing the feature space.
+4.  **Deduplication:** Identified and removed **1,081 duplicate records** to prevent data leakage and ensure an honest, generalized evaluation of model performance.
+
+---
