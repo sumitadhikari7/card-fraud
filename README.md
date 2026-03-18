@@ -18,3 +18,15 @@ To improve the signal-to-noise ratio, the following professional preprocessing s
 4.  **Deduplication:** Identified and removed **1,081 duplicate records** to prevent data leakage and ensure an honest, generalized evaluation of model performance.
 
 ---
+## Model Architecture: The Hybrid Stack
+A single model often struggles with the precision-recall trade-off in highly imbalanced domains. This project utilizes a **StackingClassifier** to blend the strengths of multiple algorithms:
+
+* **Level 0 (The Specialists):**
+    * **XGBoost:** Optimized for non-linear patterns and complex interactions in the PCA-transformed features ($V1-V28$).
+    * **Random Forest:** Utilized for its stability and ability to handle categorical signals like `Time Risk` and `Is_Zero_Amount`.
+* **Level 1 (The Meta-Learner):**
+    * **Logistic Regression:** Acts as a final judge, weighing the probability outputs of the base models to produce a final classification.
+
+> **Balancing Strategy:** Implemented **SMOTE** (Synthetic Minority Over-sampling Technique) strictly within a scikit-learn `Pipeline` to ensure that synthetic data never leaks into the test set.
+
+---
