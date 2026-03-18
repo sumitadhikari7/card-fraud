@@ -42,3 +42,9 @@ The model was evaluated using a **Stratified 80/20 split** to maintain the fraud
 | **AUPRC** | **0.2941** | The primary KPI for imbalanced classification. |
 
 ---
+## Project Structure
+* `marks_pred.py`: The core implementation script featuring the Stacking Pipeline and SMOTE.
+* `robust_scaler.pkl`: Saved preprocessing object for consistent inference on new data.
+* `df_preprocessed.pkl`: The final engineered and cleaned dataset.
+* `.gitattributes`: Configuration for Git LFS tracking of the large `.csv` file.
+---
