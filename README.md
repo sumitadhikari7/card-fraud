@@ -48,3 +48,9 @@ The model was evaluated using a **Stratified 80/20 split** to maintain the fraud
 * `df_preprocessed.pkl`: The final engineered and cleaned dataset.
 * `.gitattributes`: Configuration for Git LFS tracking of the large `.csv` file.
 ---
+## How to Run
+1. Ensure Git LFS is installed: `git lfs install`
+2. Install dependencies: 
+   ```bash
+   pip install pandas xgboost imbalanced-learn scikit-learn joblib
+   ```
