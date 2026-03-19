@@ -30,3 +30,15 @@ A single model often struggles with the precision-recall trade-off in highly imb
 > **Balancing Strategy:** Implemented **SMOTE** (Synthetic Minority Over-sampling Technique) strictly within a scikit-learn `Pipeline` to ensure that synthetic data never leaks into the test set.
 
 ---
+## Performance Metrics
+The model was evaluated using a **Stratified 80/20 split** to maintain the fraud ratio in the test set.
+
+| Metric | Score | Note |
+| :--- | :--- | :--- |
+| **Recall (Class 1)** | **0.82** | Critical for catching the majority of fraudulent activity. |
+| **Precision (Class 1)** | **0.36** | Balanced to maintain a functional user experience (False Positive management). |
+| **Accuracy** | **99.72%** | High overall correctness across both classes. |
+| **AUPRC** | **0.2941** | The primary KPI for imbalanced classification. |
+
+---
+
