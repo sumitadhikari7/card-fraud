@@ -42,9 +42,11 @@ The model was evaluated using a **Stratified 80/20 split** to maintain the fraud
 
 ---
 ## Project Structure
-* `marks_pred.py`: The core implementation script featuring the Stacking Pipeline and SMOTE.
-* `robust_scaler.pkl`: Saved preprocessing object for consistent inference on new data.
-* `df_preprocessed.pkl`: The final engineered and cleaned dataset.
+* `app.py`: The core implementation script featuring the Stacking Pipeline and SMOTE.
+* `preprocessed_data.csv`: The final engineered and cleaned dataset.
+* `data_cleaning.ipynb`: Cleaning of dataset.
+* `model_train.ipynb`: Training of the model
+* `fraud_detection_model.pkl`: Final model.
 * `.gitattributes`: Configuration for Git LFS tracking of the large `.csv` file.
 ---
 
