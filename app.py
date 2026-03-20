@@ -8,3 +8,7 @@ def load_assets():
     return model
 
 model = load_assets()
+
+#App UI
+st.set_page_config(page_title="Fraud Guard", page_icon="💳")
+st.title("💳 Credit Card Fraud Detection")
