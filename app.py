@@ -1,6 +1,7 @@
 import streamlit as st
 import numpy as np
 import joblib
+from datetime import datetime
 
 @st.cache_resource
 def load_assets():
@@ -16,3 +17,6 @@ st.title("💳 Credit Card Fraud Detection")
 st.sidebar.header("Transaction Inputs")
 amount = st.sidebar.number_input("Transaction Amount ($)", min_value=0.0, value=10.0)
 time_input = st.sidebar.time_input("Time of Transaction", datetime.now().time())
+
+st.subheader("Model Features")
+col1, col2 = st.columns(2)
