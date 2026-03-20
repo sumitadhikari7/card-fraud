@@ -12,3 +12,7 @@ model = load_assets()
 #App UI
 st.set_page_config(page_title="Fraud Guard", page_icon="💳")
 st.title("💳 Credit Card Fraud Detection")
+
+st.sidebar.header("Transaction Inputs")
+amount = st.sidebar.number_input("Transaction Amount ($)", min_value=0.0, value=10.0)
+time_input = st.sidebar.time_input("Time of Transaction", datetime.now().time())
