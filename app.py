@@ -26,3 +26,9 @@ with col1:
 with col2:
     v12 = st.slider("V12", -20.0, 10.0, 0.0)
     v10 = st.slider("V10", -20.0, 10.0, 0.0)
+
+# Feature Engineering
+def process_input():
+    # Time Risk (Matches your lab logic)
+    hour = time_input.hour
+    time_risk = 3 if 2 <= hour <= 5 else (2 if (hour > 5 and hour <= 8) or (hour >= 22) else 1)
