@@ -29,6 +29,9 @@ with col2:
 
 # Feature Engineering
 def process_input():
-    # Time Risk (Matches your lab logic)
+    # Time Risk
     hour = time_input.hour
     time_risk = 3 if 2 <= hour <= 5 else (2 if (hour > 5 and hour <= 8) or (hour >= 22) else 1)
+
+    # Is Zero Amount
+    is_zero = 1 if amount == 0 else 0
