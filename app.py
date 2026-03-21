@@ -23,3 +23,6 @@ col1, col2 = st.columns(2)
 with col1:
     v17 = st.slider("V17 (High Impact)", -30.0, 10.0, 0.0)
     v14 = st.slider("V14 (High Impact)", -20.0, 10.0, 0.0)
+with col2:
+    v12 = st.slider("V12", -20.0, 10.0, 0.0)
+    v10 = st.slider("V10", -20.0, 10.0, 0.0)
