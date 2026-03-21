@@ -35,3 +35,9 @@ def process_input():
 
     # Is Zero Amount
     is_zero = 1 if amount == 0 else 0
+
+    features = [0.0] * 28
+    features[16] = v17
+    features[13] = v14
+    features[11] = v12
+    features[9] = v10
