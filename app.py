@@ -50,3 +50,5 @@ if st.button("Predict Fraud"):
     input_data = process_input()
     prediction = model.predict(input_data)[0]
     prob = model.predict_proba(input_data)[0][1]
+
+    st.divider()
