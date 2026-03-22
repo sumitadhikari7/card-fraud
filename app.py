@@ -43,3 +43,4 @@ def process_input():
     features[9] = v10
 
     final_input = features + [time_risk, is_zero, amount]
+    return np.array(final_input).reshape(1, -1)
