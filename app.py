@@ -41,3 +41,5 @@ def process_input():
     features[13] = v14
     features[11] = v12
     features[9] = v10
+
+    final_input = features + [time_risk, is_zero, amount]
