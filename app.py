@@ -44,3 +44,9 @@ def process_input():
 
     final_input = features + [time_risk, is_zero, amount]
     return np.array(final_input).reshape(1, -1)
+
+# Prediction
+if st.button("Predict Fraud"):
+    input_data = process_input()
+    prediction = model.predict(input_data)[0]
+    prob = model.predict_proba(input_data)[0][1]
