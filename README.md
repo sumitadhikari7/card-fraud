@@ -9,6 +9,14 @@ This project implements a high-recall machine learning pipeline to detect fraudu
 * **Data Integrity:** Implemented **Git LFS** to manage large-scale datasets (284k+ rows) within version control.
 ---
 
+## Theory
+## 1. Credit Card Fraud Detection as an Imbalanced Classification Problem
+
+Credit card fraud detection is a **binary classification problem** where:
+- **0 → Legitimate Transaction**
+- **1 → Fraudulent Transaction**
+
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
