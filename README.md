@@ -16,6 +16,9 @@ Credit card fraud detection is a **binary classification problem** where:
 - **0 → Legitimate Transaction**
 - **1 → Fraudulent Transaction**
 
+A major challenge in this domain is **extreme class imbalance**:
+- Fraud cases ≈ 0.17%
+- Legitimate cases ≈ 99.83%
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
