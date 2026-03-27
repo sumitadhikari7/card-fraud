@@ -28,6 +28,10 @@ Two critical metrics:
 Recall = TP / (TP + FN)  
 Measures how many actual fraud cases are correctly detected.
 
+**Precision:**
+Precision = TP / (TP + FP)  
+Measures how many predicted fraud cases are truly fraud.
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
