@@ -20,6 +20,14 @@ A major challenge in this domain is **extreme class imbalance**:
 - Fraud cases ≈ 0.17%
 - Legitimate cases ≈ 99.83%
 
+## 2. Precision–Recall Trade-off
+
+Two critical metrics:
+
+**Recall (Sensitivity):**
+Recall = TP / (TP + FN)  
+Measures how many actual fraud cases are correctly detected.
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
