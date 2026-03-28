@@ -46,8 +46,13 @@ AUPRC is a key metric for imbalanced classification.
 
 - Focuses on performance of the positive (fraud) class
 - More informative than ROC-AUC in skewed datasets
+
 Baseline AUPRC:
 AUPRC ≈ Fraud Rate ≈ 0.0017
+Model Performance:
+AUPRC = 0.2941
+
+This represents a ~170× improvement over random guessing.
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
