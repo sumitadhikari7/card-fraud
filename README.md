@@ -39,8 +39,13 @@ Measures how many predicted fraud cases are truly fraud.
 
 In fraud detection:
 > Recall is prioritized over Precision because missing fraud is more costly than false alerts.
-
 ---
+## 3. AUPRC (Area Under Precision-Recall Curve)
+
+AUPRC is a key metric for imbalanced classification.
+
+- Focuses on performance of the positive (fraud) class
+- More informative than ROC-AUC in skewed datasets
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
