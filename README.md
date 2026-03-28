@@ -32,6 +32,16 @@ Measures how many actual fraud cases are correctly detected.
 Precision = TP / (TP + FP)  
 Measures how many predicted fraud cases are truly fraud.
 
+### Importance
+
+- High Recall → Fewer frauds missed (important)
+- High Precision → Fewer false alarms
+
+In fraud detection:
+> Recall is prioritized over Precision because missing fraud is more costly than false alerts.
+
+---
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
