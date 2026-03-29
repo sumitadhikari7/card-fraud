@@ -65,7 +65,11 @@ Instead of using raw timestamps:
   - High Risk
   - Medium Risk
   - Low Risk
+This improves model interpretability and predictive power.
 
+---
+
+### b) Zero-Amount Transaction Detection
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
