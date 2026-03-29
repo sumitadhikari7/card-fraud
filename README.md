@@ -60,7 +60,11 @@ This represents a ~170× improvement over random guessing.
 
 Fraudulent transactions often follow temporal patterns:
 - Higher likelihood during low-activity hours (e.g., 2 AM – 5 AM)
-
+Instead of using raw timestamps:
+- Time is transformed into categorical risk levels:
+  - High Risk
+  - Medium Risk
+  - Low Risk
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
