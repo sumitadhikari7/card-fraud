@@ -70,6 +70,10 @@ This improves model interpretability and predictive power.
 ---
 
 ### b) Zero-Amount Transaction Detection
+Fraudsters often perform "verification pings":
+- Transactions with amount = 0
+- Used to test whether a card is active
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
