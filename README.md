@@ -53,6 +53,14 @@ Model Performance:
 AUPRC = 0.2941
 
 This represents a ~170× improvement over random guessing.
+---
+## 4. Feature Engineering Theory
+
+### a) Time-Based Risk Modeling
+
+Fraudulent transactions often follow temporal patterns:
+- Higher likelihood during low-activity hours (e.g., 2 AM – 5 AM)
+
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
