@@ -81,6 +81,11 @@ Is_Zero_Amount = 1 if Amount == 0 else 0
 This acts as a strong fraud indicator.
 
 ---
+### c) Robust Scaling
+
+Standard scaling:
+z = (x - mean) / standard deviation
+
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
