@@ -90,6 +90,11 @@ Fails when data contains extreme outliers.
 Robust scaling:
 z = (x - median) / IQR
 
+Advantages:
+- Resistant to outliers
+- Preserves distribution of financial data
+
+---
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
