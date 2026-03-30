@@ -85,6 +85,10 @@ This acts as a strong fraud indicator.
 
 Standard scaling:
 z = (x - mean) / standard deviation
+Fails when data contains extreme outliers.
+
+Robust scaling:
+z = (x - median) / IQR
 
 
 ## Data Engineering & Preprocessing
