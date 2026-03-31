@@ -126,6 +126,10 @@ Single models often fail due to bias or variance limitations.
   - XGBoost → Captures complex non-linear relationships
   - Random Forest → Provides stability and handles structured features
 
+- **Level 1 (Meta-Learner):**
+  - Logistic Regression → Combines predictions from base models
+
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
