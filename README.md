@@ -96,6 +96,13 @@ Advantages:
 
 ---
 
+## 5. SMOTE (Synthetic Minority Oversampling Technique)
+
+SMOTE handles class imbalance by generating synthetic samples.
+
+Formula:
+x_new = x_i + λ(x_nn - x_i)
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
