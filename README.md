@@ -109,6 +109,14 @@ Where:
 - λ ∈ [0,1]
 
 
+### Benefits
+- Reduces overfitting compared to duplication
+- Improves minority class learning
+
+### Important Rule
+SMOTE must be applied **only on training data** to prevent data leakage.
+
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
