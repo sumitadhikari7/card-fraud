@@ -116,6 +116,15 @@ Where:
 ### Important Rule
 SMOTE must be applied **only on training data** to prevent data leakage.
 
+## 6. Ensemble Learning and Stacking
+
+Single models often fail due to bias or variance limitations.
+
+### Stacking Architecture
+
+- **Level 0 (Base Models):**
+  - XGBoost → Captures complex non-linear relationships
+  - Random Forest → Provides stability and handles structured features
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
