@@ -140,6 +140,11 @@ Single models often fail due to bias or variance limitations.
 - Combines strengths of multiple algorithms
 
 ---
+## 7. Pipeline Integrity and Data Leakage Prevention
+
+A proper machine learning pipeline ensures:
+- Consistent preprocessing
+- No leakage of test data into training
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
