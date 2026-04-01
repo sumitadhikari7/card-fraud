@@ -129,6 +129,13 @@ Single models often fail due to bias or variance limitations.
 - **Level 1 (Meta-Learner):**
   - Logistic Regression → Combines predictions from base models
 
+### Working Principle
+
+1. Base models generate prediction probabilities
+2. Meta-model learns how to best combine them
+3. Final prediction is produced
+
+
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
