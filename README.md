@@ -146,6 +146,12 @@ A proper machine learning pipeline ensures:
 - Consistent preprocessing
 - No leakage of test data into training
 
+Correct workflow:
+1. Split dataset (Train/Test)
+2. Apply SMOTE only on training data
+3. Train models
+4. Evaluate on test set
+
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
 
