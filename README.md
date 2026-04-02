@@ -151,6 +151,12 @@ Correct workflow:
 2. Apply SMOTE only on training data
 3. Train models
 4. Evaluate on test set
+---
+## 8. Stratified Sampling
+
+Stratified splitting maintains class distribution:
+
+Fraud / Total ≈ constant across train and test sets
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
