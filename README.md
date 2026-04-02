@@ -207,4 +207,10 @@ The model was evaluated using a **Stratified 80/20 split** to maintain the fraud
    ```bash
    pip install pandas xgboost imbalanced-learn scikit-learn joblib
    ```
+---
+## Summary
 
+This project is grounded in strong theoretical principles:
+
+- Handles extreme class imbalance using SMOTE and PR-based metrics
+- Uses feature engineering to extract meaningful behavioral signals
