@@ -214,3 +214,6 @@ This project is grounded in strong theoretical principles:
 
 - Handles extreme class imbalance using SMOTE and PR-based metrics
 - Uses feature engineering to extract meaningful behavioral signals
+- Applies robust scaling for financial data stability
+- Implements stacking ensemble to improve predictive performance
+- Maintains strict pipeline discipline to avoid data leakage
