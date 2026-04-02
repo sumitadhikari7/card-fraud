@@ -157,6 +157,9 @@ Correct workflow:
 Stratified splitting maintains class distribution:
 
 Fraud / Total ≈ constant across train and test sets
+### Importance
+- Ensures realistic evaluation
+- Prevents biased performance metrics
 
 ## Data Engineering & Preprocessing
 To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
