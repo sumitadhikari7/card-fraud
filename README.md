@@ -1,219 +1,109 @@
-# Credit Card Fraud Detection: A Hybrid Stacking Approach
+# Credit Card Fraud Detector
 
-This project implements a high-recall machine learning pipeline to detect fraudulent credit card transactions. Utilizing a dataset of over 284,000 transactions, the model addresses extreme class imbalance (0.17% fraud) through a combination of custom feature engineering and a **Professional Hybrid Stacking Ensemble**.
+Explore, train, and score credit card transactions in Jupyter. The bundled XGBoost model scored **0.800 average precision** on the latest 56,746 benchmark transactions. At the chosen review cutoff, it flagged **49 of 74** known frauds, with **zero false alerts** in that test window.
 
-## Key Achievements
-* **Recall:** **82%** (Successfully identifying 8 out of 10 fraudulent attempts).
-* **Accuracy:** **99.72%** (Maintained via robust scaling and stratification).
-* **Baseline Uplift:** Achieved an **AUPRC of 0.2941**, which is ~170x better than the random baseline (0.0017).
-* **Data Integrity:** Implemented **Git LFS** to manage large-scale datasets (284k+ rows) within version control.
----
+## Start Jupyter
 
-## Theory
-## 1. Credit Card Fraud Detection as an Imbalanced Classification Problem
+From the project directory, use Python 3.13 to create an environment and open Jupyter Notebook.
 
-Credit card fraud detection is a **binary classification problem** where:
-- **0 → Legitimate Transaction**
-- **1 → Fraudulent Transaction**
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt notebook
+python -m notebook
+```
 
-A major challenge in this domain is **extreme class imbalance**:
-- Fraud cases ≈ 0.17%
-- Legitimate cases ≈ 99.83%
+In Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`.
 
-## 2. Precision–Recall Trade-off
+## Notebook workflow
 
-Two critical metrics:
+| Notebook | What you can do |
+| --- | --- |
+| [data_cleaning.ipynb](data_cleaning.ipynb) | Inspect deduplication, zero-amount transactions, and the chronological data windows. |
+| [model_train.ipynb](model_train.ipynb) | Fit the candidates, compare validation rankings, view held-out metrics, and export the model. |
+| [score_transactions.ipynb](score_transactions.ipynb) | Load the bundled model, score synthetic transactions, and optionally score a CSV. |
 
-**Recall (Sensitivity):**
-Recall = TP / (TP + FN)  
-Measures how many actual fraud cases are correctly detected.
+The first two notebooks read `creditcard.csv` from the project root. If your checkout has a Git LFS pointer, run `git lfs pull` or download and extract the original dataset into the same location. [Worldline and ULB benchmark dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 
-**Precision:**
-Precision = TP / (TP + FP)  
-Measures how many predicted fraud cases are truly fraud.
+The scoring notebook runs immediately with the bundled `fraud_detection_model.pkl`. Running all cells in the training notebook refreshes that bundle with the fitted pipeline, validation-selected cutoff, and evaluation report. The older `preprocessed_data.csv` was produced by a previous workflow. The current notebooks prepare the raw dataset directly.
 
-### Importance
+### Train from the command line
 
-- High Recall → Fewer frauds missed (important)
-- High Precision → Fewer false alarms
+With the same environment activated, use the trainer to reproduce the notebook's training workflow.
 
-In fraud detection:
-> Recall is prioritized over Precision because missing fraud is more costly than false alerts.
----
-## 3. AUPRC (Area Under Precision-Recall Curve)
+```bash
+python train.py --data creditcard.csv --jobs 4
+```
 
-AUPRC is a key metric for imbalanced classification.
+Use `--output path/to/model.pkl` to write a separate bundle.
 
-- Focuses on performance of the positive (fraud) class
-- More informative than ROC-AUC in skewed datasets
+## Training and validation
 
-Baseline AUPRC:
-AUPRC ≈ Fraud Rate ≈ 0.0017
-Model Performance:
-AUPRC = 0.2941
+The pipeline removes 1,081 exact duplicates, sorts by elapsed time, and keeps transactions with equal timestamps in the same split. The approximate 60/20/20 split lets the holdout measure performance on later transactions.
 
-This represents a ~170× improvement over random guessing.
----
-## 4. Feature Engineering Theory
+| Window | Transactions | Known frauds | Used for |
+| --- | ---: | ---: | --- |
+| Train | 170,235 | 342 | Fit feature transformations and classifiers |
+| Validation | 56,745 | 57 | Select the model by average precision and set its cutoff by fraud-class F1 |
+| Test | 56,746 | 74 | Measure performance on the latest transactions |
 
-### a) Time-Based Risk Modeling
+The candidates are balanced logistic regression and six XGBoost configurations. XGBoost compares three feature sets with and without a positive-class weight. Each candidate uses the original training rows. The released model is the unweighted XGBoost candidate with engineered features and elapsed phase.
 
-Fraudulent transactions often follow temporal patterns:
-- Higher likelihood during low-activity hours (e.g., 2 AM – 5 AM)
-Instead of using raw timestamps:
-- Time is transformed into categorical risk levels:
-  - High Risk
-  - Medium Risk
-  - Low Risk
-This improves model interpretability and predictive power.
+### Engineered features
 
----
+Every candidate uses the 28 anonymized PCA components. The raw XGBoost candidates also use the original amount. The engineered variants replace that amount with two features and add three PCA deviation summaries.
 
-### b) Zero-Amount Transaction Detection
-Fraudsters often perform "verification pings":
-- Transactions with amount = 0
-- Used to test whether a card is active
+| Feature | Calculation |
+| --- | --- |
+| Log amount | `log1p(Amount)` compresses large transaction amounts and handles zero |
+| Zero amount | Binary indicator for `Amount == 0` |
+| PCA deviations | Absolute deviations from the training medians, scaled by the training interquartile ranges and capped at 100. The model receives the maximum, the mean, and the count above 3. |
+| Elapsed phase | Optional sine and cosine of the position within a 24-hour cycle measured from the first transaction |
 
-Feature:
+The fitted transformations travel with the classifier in the exported pipeline and are applied automatically during scoring.
 
-Is_Zero_Amount = 1 if Amount == 0 else 0
+## Why precision and recall matter
 
-This acts as a strong fraud indicator.
+Credit card fraud detection is a binary classification problem. A label of `0` means legitimate and `1` means fraud. Fraud makes up about 0.17% of the deduplicated data, so a model can achieve high accuracy while missing most fraud cases.
 
----
-### c) Robust Scaling
+- **Recall** is the fraction of actual frauds the model flags. It helps you count the frauds caught and missed.
+- **Precision** is the fraction of flagged transactions that are actually fraud. It tells you how much of the review queue consists of false alarms.
+- **Average precision** summarizes how well the model ranks frauds across review cutoffs. A constant score yields average precision equal to the fraud rate, about 0.13% in this test window.
+- **F1** is the harmonic mean of precision and recall. The trainer chooses the cutoff with the highest validation F1, preferring the higher cutoff when multiple values tie.
 
-Standard scaling:
-z = (x - mean) / standard deviation
-Fails when data contains extreme outliers.
+## Measured results
 
-Robust scaling:
-z = (x - median) / IQR
+| Model | Validation AP | Test AP | Test precision | Test recall | Test F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Balanced logistic regression | 0.727 | 0.791 | 88.7% | 63.5% | 0.740 |
+| Unweighted XGBoost with engineered features and elapsed phase | 0.786 | 0.800 | 100.0% | 66.2% | 0.797 |
 
-Advantages:
-- Resistant to outliers
-- Preserves distribution of financial data
+The strongest raw-feature XGBoost candidate scored 0.782 validation AP under the same split. Average precision uses continuous scores. Each model's test precision, recall, and F1 use its own validation-selected cutoff.
 
----
+The bundled model flags transactions at or above a score of approximately **0.789819**. These are the test counts at each model's own cutoff.
 
-## 5. SMOTE (Synthetic Minority Oversampling Technique)
+| Model | Fraud flagged | Fraud missed | Legitimate flagged | Legitimate below cutoff |
+| --- | ---: | ---: | ---: | ---: |
+| Balanced logistic regression | 47 | 27 | 6 | 56,666 |
+| Selected XGBoost | 49 | 25 | 0 | 56,672 |
 
-SMOTE handles class imbalance by generating synthetic samples.
+The benchmark covers two days in 2013. Scores are uncalibrated, so interpret them as ranking and review signals. The measured results describe this held-out window, and the app requires the dataset's anonymized feature representation.
 
-Formula:
-x_new = x_i + λ(x_nn - x_i)
+## Optional Streamlit demo
 
-Where:
-- x_i = minority sample
-- x_nn = nearest neighbor
-- λ ∈ [0,1]
+The demo loads the same model and uses the same synthetic transactions as the scoring notebook.
 
+```bash
+python -m streamlit run app.py
+```
 
-### Benefits
-- Reduces overfitting compared to duplication
-- Improves minority class learning
+Use the **Batch CSV** tab to download an example, upload transactions, and export the scores. Open the **Model performance** tab to see the precision–recall curve and confusion matrix. [Local Streamlit app](http://localhost:8501)
 
-### Important Rule
-SMOTE must be applied **only on training data** to prevent data leakage.
+## Implementation files
 
-## 6. Ensemble Learning and Stacking
-
-Single models often fail due to bias or variance limitations.
-
-### Stacking Architecture
-
-- **Level 0 (Base Models):**
-  - XGBoost → Captures complex non-linear relationships
-  - Random Forest → Provides stability and handles structured features
-
-- **Level 1 (Meta-Learner):**
-  - Logistic Regression → Combines predictions from base models
-
-### Working Principle
-
-1. Base models generate prediction probabilities
-2. Meta-model learns how to best combine them
-3. Final prediction is produced
-
-### Advantages
-- Improves generalization
-- Combines strengths of multiple algorithms
-
----
-## 7. Pipeline Integrity and Data Leakage Prevention
-
-A proper machine learning pipeline ensures:
-- Consistent preprocessing
-- No leakage of test data into training
-
-Correct workflow:
-1. Split dataset (Train/Test)
-2. Apply SMOTE only on training data
-3. Train models
-4. Evaluate on test set
----
-## 8. Stratified Sampling
-
-Stratified splitting maintains class distribution:
-
-Fraud / Total ≈ constant across train and test sets
-### Importance
-- Ensures realistic evaluation
-- Prevents biased performance metrics
-
-## Data Engineering & Preprocessing
-To improve the signal-to-noise ratio, the following professional preprocessing steps were implemented:
-
-1.  **Cyclical Time Risk Analysis:** Raw timestamps were converted into a **"Time Risk"** feature. This binned transactions into High, Medium, and Low risk periods (e.g., 2 AM – 5 AM), providing a significant predictive signal for late-night fraud patterns.
-2.  **Verification "Ping" Detection:** Identified and flagged **$0.00 transactions**. Analysis revealed that over **5%** of total fraud cases involved these "account pings," which are now explicitly tracked as a binary feature (`Is_Zero_Amount`).
-3.  **Outlier-Resistant Scaling:** Used `RobustScaler` (Median/IQR) instead of StandardScaler to handle the extreme range in transaction amounts (Max: $25,691 vs. Median: $22) without squashing the feature space.
-4.  **Deduplication:** Identified and removed **1,081 duplicate records** to prevent data leakage and ensure an honest, generalized evaluation of model performance.
-
----
-## Model Architecture: The Hybrid Stack
-A single model often struggles with the precision-recall trade-off in highly imbalanced domains. This project utilizes a **StackingClassifier** to blend the strengths of multiple algorithms:
-
-* **Level 0 (The Specialists):**
-    * **XGBoost:** Optimized for non-linear patterns and complex interactions in the PCA-transformed features ($V1-V28$).
-    * **Random Forest:** Utilized for its stability and ability to handle categorical signals like `Time Risk` and `Is_Zero_Amount`.
-* **Level 1 (The Meta-Learner):**
-    * **Logistic Regression:** Acts as a final judge, weighing the probability outputs of the base models to produce a final classification.
-
-> **Balancing Strategy:** Implemented **SMOTE** (Synthetic Minority Over-sampling Technique) strictly within a scikit-learn `Pipeline` to ensure that synthetic data never leaks into the test set.
-
----
-## Performance Metrics
-The model was evaluated using a **Stratified 80/20 split** to maintain the fraud ratio in the test set.
-
-| Metric | Score | Note |
-| :--- | :--- | :--- |
-| **Recall (Class 1)** | **0.82** | Critical for catching the majority of fraudulent activity. |
-| **Precision (Class 1)** | **0.36** | Balanced to maintain a functional user experience (False Positive management). |
-| **Accuracy** | **99.72%** | High overall correctness across both classes. |
-| **AUPRC** | **0.2941** | The primary KPI for imbalanced classification. |
-
----
-## Project Structure
-* `app.py`: The core implementation script featuring the Stacking Pipeline and SMOTE.
-* `preprocessed_data.csv`: The final engineered and cleaned dataset.
-* `data_cleaning.ipynb`: Cleaning of dataset.
-* `model_train.ipynb`: Training of the model
-* `fraud_detection_model.pkl`: Final model.
-* `.gitattributes`: Configuration for Git LFS tracking of the large `.csv` file.
----
-## How to Run
-1. Ensure Git LFS is installed: `git lfs install`
-2. Install dependencies: 
-   ```bash
-   pip install pandas xgboost imbalanced-learn scikit-learn joblib
-   ```
----
-## Summary
-
-This project is grounded in strong theoretical principles:
-
-- Handles extreme class imbalance using SMOTE and PR-based metrics
-- Uses feature engineering to extract meaningful behavioral signals
-- Applies robust scaling for financial data stability
-- Implements stacking ensemble to improve predictive performance
-- Maintains strict pipeline discipline to avoid data leakage
+| File | Purpose |
+| --- | --- |
+| [fraud_model.py](fraud_model.py) | Input validation, feature transformations, and scoring |
+| [train.py](train.py) | Dataset preparation, candidate training, evaluation, and model export |
+| [demo_inputs.py](demo_inputs.py) | Shared synthetic transactions and CSV parsing |
+| [app.py](app.py) | Optional Streamlit demo |
